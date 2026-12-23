@@ -1,0 +1,23 @@
+# Push a tag such as v1.0.0 and GitHub publishes the release with brim_hud.zip and generated notes.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the tag matches fxmanifest.lua
+        run: grep -q "^version '${GITHUB_REF_NAME#v}'" fxmanifest.lua
+      - run: git archive --format=zip --prefix=brim_hud/ -o brim_hud.zip HEAD
+      - name: Publish, or replace the zip when the release already exists
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1
+          then gh release upload "$GITHUB_REF_NAME" brim_hud.zip --clobber
+          else gh release create "$GITHUB_REF_NAME" brim_hud.zip --title "$GITHUB_REF_NAME" --generate-notes
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,7 @@
+@font-face {
+  font-family: "Brimvark Sans";
+  src: url("BrimvarkSans-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: oblique 0deg 14deg; /* 14deg = CSS italic; a smaller range makes browsers add a fake slant on top */
+  font-display: swap;
+}

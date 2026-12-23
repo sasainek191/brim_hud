@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>brim_hud</title>
+<link rel="stylesheet" href="fonts/brimvark-sans.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="hud" class="off">
+  <section class="block" id="status"></section>
+  <section class="block" id="info"></section>
+
+  <section class="block" id="compass">
+    <div class="dial"><div class="strip" id="strip"></div><i class="needle"></i></div>
+    <p class="place"><b id="street"></b><span id="zone"></span></p>
+  </section>
+
+  <section class="block" id="vehicle">
+    <p class="hint" id="hint"></p>
+    <div class="signals" id="signals"></div>
+    <div class="rpm" id="rpm"></div>
+    <div class="dash">
+      <div class="gear"><span id="gear">N</span></div>
+      <div class="speed"><span id="speed"></span><small id="unit"></small></div>
+    </div>
+    <div class="height" id="height"><span></span><b></b><i></i></div>
+    <div class="fuel" id="fuel"><div class="track"><i></i></div><b></b></div>
+  </section>
+</main>
+
+<div id="mapframe"></div>
+<div id="bars"></div>
+<section id="menu" hidden></section>
+<div id="editor" hidden><p></p><button data-act="resetLayout"></button><button class="main" data-act="done"></button></div>
+
+<script src="icons.js"></script>
+<script src="app.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
